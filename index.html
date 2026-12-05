@@ -665,7 +665,7 @@
       <div class="kpi-grid">
         <div class="kpi-card" onclick="navigateTo('competency')">
           <div class="kpi-number">4.46</div>
-          <div class="kpi-label">전공 평균 학점 (/ 4.50)</div>
+          <div class="kpi-label">전공 평균 학점 (4.46 / 4.50)</div>
           <div class="kpi-sub">클릭하여 상세 성적·전공 보기 →</div>
         </div>
         <div class="kpi-card" onclick="navigateTo('competency')">
@@ -872,10 +872,10 @@
         </p>
 
         <div class="contact-info-row">
-          <div class="contact-pill">👤 박진용 (2005.12.16 / 육군 병장 만기전역)</div>
-          <div class="contact-pill">📞 010-9086-8009</div>
-          <div class="contact-pill">✉️ macbookpropjy@naver.com</div>
-          <div class="contact-pill">📍 충남 서산시 / 희망근무지: 경기·인천·용인</div>
+          <div class="contact-pill">👤 박진용 ([security] / 육군 병장 만기전역)</div>
+          <div class="contact-pill">📞 [security]</div>
+          <div class="contact-pill">✉️ [security]@naver.com</div>
+          <div class="contact-pill">📍 [security] / 희망근무지: 경기·인천·용인</div>
         </div>
 
         <button class="btn-primary" onclick="copyEmail()">이메일 주소 복사하기</button>
@@ -938,7 +938,7 @@
     });
 
     function copyEmail() {
-      const email = 'macbookpropjy@naver.com';
+      const email = '[security]@naver.com';
       navigator.clipboard.writeText(email).then(() => {
         const toast = document.getElementById('toast');
         toast.textContent = '이메일 주소(' + email + ')가 복사되었습니다!';
