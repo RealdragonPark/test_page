@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G마켓 스타일 자기소개 - 나라는 브랜드를 쇼핑하세요</title>
+  <title>박진용 | SK하이닉스 Fab Equipment Engineering 포트폴리오</title>
   <style>
     :root {
-      --gmarket-green: #00C400;
-      --gmarket-dark-green: #009E00;
-      --gmarket-blue: #0066FF;
-      --text-main: #222222;
-      --text-sub: #666666;
-      --text-muted: #999999;
-      --border-color: #E5E5E5;
-      --bg-gray: #F5F6F8;
+      --sk-red: #EA002C;
+      --sk-orange: #FF7A00;
+      --bg-dark: #070A12;
+      --bg-card: #0F1524;
+      --bg-card-hover: #151E33;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-cyan: #38BDF8;
     }
 
     * {
@@ -23,878 +25,926 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      color: var(--text-main);
-      background-color: #FFFFFF;
-      line-height: 1.5;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* 상단 유틸리티 바 */
-    .top-util {
-      background-color: #FAFAFA;
-      border-bottom: 1px solid #EEEEEE;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .top-util .container {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
       display: flex;
-      justify-content: flex-end;
-      gap: 16px;
-      padding-top: 6px;
-      padding-bottom: 6px;
+      flex-direction: column;
     }
 
-    /* 메인 헤더 */
-    .main-header {
-      border-bottom: 1px solid var(--border-color);
-      padding: 20px 0;
+    /* 배경 웨이퍼 회로 그리드 애니메이션 */
+    .wafer-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(234, 0, 44, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 122, 0, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: -2;
+      pointer-events: none;
     }
 
-    .header-inner {
+    .wafer-glow {
+      position: fixed;
+      top: -20%;
+      right: -10%;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(234, 0, 44, 0.14) 0%, rgba(255, 122, 0, 0.05) 45%, transparent 70%);
+      filter: blur(60px);
+      z-index: -1;
+      animation: pulseGlow 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-40px, 40px) scale(1.12); }
+    }
+
+    /* 상단 네비게이션 */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(7, 10, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
     }
 
-    .logo {
+    .brand {
       display: flex;
-      align-items: baseline;
-      gap: 4px;
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: -1px;
-    }
-
-    .logo .g {
-      color: var(--gmarket-green);
-    }
-
-    .logo .market {
-      color: var(--text-main);
-    }
-
-    .logo .sub-badge {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gmarket-green);
-      border: 1px solid var(--gmarket-green);
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-left: 6px;
-    }
-
-    /* 검색창 */
-    .search-box {
-      flex: 1;
-      max-width: 480px;
-      display: flex;
-      border: 2px solid var(--gmarket-green);
-      border-radius: 24px;
-      overflow: hidden;
-      height: 44px;
-    }
-
-    .search-box input {
-      flex: 1;
-      border: none;
-      padding: 0 18px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-box button {
-      background-color: var(--gmarket-green);
-      color: #FFFFFF;
-      border: none;
-      padding: 0 22px;
-      font-weight: 700;
-      font-size: 14px;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
       cursor: pointer;
+      color: var(--text-primary);
     }
 
-    .search-box button:hover {
-      background-color: var(--gmarket-dark-green);
+    .sk-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sk-red), var(--sk-orange));
+      box-shadow: 0 0 12px var(--sk-red);
     }
 
-    .header-icons {
+    .nav-links {
       display: flex;
-      gap: 18px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .header-icons a {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* 카테고리 GNB */
-    .gnb {
-      border-bottom: 1px solid var(--border-color);
-      background-color: #FFFFFF;
-    }
-
-    .gnb-inner {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      height: 46px;
-      font-size: 14px;
-      font-weight: 700;
-      overflow-x: auto;
-    }
-
-    .gnb-cat {
-      background-color: var(--gmarket-green);
-      color: #FFFFFF;
-      padding: 0 18px;
-      height: 100%;
-      display: flex;
-      align-items: center;
       gap: 8px;
-      white-space: nowrap;
     }
 
-    .gnb-link {
-      white-space: nowrap;
-      color: var(--text-main);
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
     }
 
-    .gnb-link.highlight {
-      color: var(--gmarket-green);
+    .nav-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
     }
 
-    /* 브레드크럼 */
-    .breadcrumb {
-      padding: 14px 0;
-      font-size: 12px;
-      color: var(--text-muted);
+    .nav-btn.active {
+      color: #fff;
+      background: rgba(234, 0, 44, 0.18);
+      border: 1px solid rgba(234, 0, 44, 0.45);
     }
 
-    /* 상품 상세 상단 영역 */
-    .product-top {
-      display: grid;
-      grid-template-columns: 440px 1fr;
-      gap: 40px;
-      padding-bottom: 40px;
-      border-bottom: 2px solid #222222;
+    .nav-cta {
+      background: linear-gradient(135deg, var(--sk-red), var(--sk-orange));
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    @media (max-width: 860px) {
-      .product-top {
-        grid-template-columns: 1fr;
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(234, 0, 44, 0.4);
+    }
+
+    /* 모바일 하단/상단 탭 대응 */
+    @media (max-width: 820px) {
+      .nav-container {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        gap: 10px;
+      }
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .nav-btn {
+        white-space: nowrap;
+        font-size: 13px;
+        padding: 6px 12px;
       }
     }
 
-    .product-gallery {
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      overflow: hidden;
-      background-color: var(--bg-gray);
-    }
-
-    .main-photo {
-      width: 100%;
-      height: 400px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #e8f9e8 0%, #f4f7fa 100%);
-      position: relative;
-      text-align: center;
-      padding: 20px;
-    }
-
-    .avatar-circle {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      background-color: #FFFFFF;
-      border: 4px solid var(--gmarket-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 64px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 16px rgba(0, 196, 0, 0.15);
-    }
-
-    .photo-caption {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .photo-sub {
-      font-size: 13px;
-      color: var(--text-sub);
-      margin-top: 4px;
-    }
-
-    .smile-badge {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      background-color: var(--gmarket-blue);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 4px;
-    }
-
-    .thumb-list {
-      display: flex;
-      gap: 8px;
-      padding: 12px;
-      background-color: #FFFFFF;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .thumb-item {
+    /* 페이지 뷰 컨테이너 & 전환 애니메이션 */
+    main {
       flex: 1;
-      padding: 8px 4px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      cursor: pointer;
-      background-color: #FAFAFA;
-    }
-
-    .thumb-item.active {
-      border-color: var(--gmarket-green);
-      color: var(--gmarket-green);
-      background-color: #F0FFF0;
-    }
-
-    /* 우측 정보 영역 */
-    .product-info {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .brand-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gmarket-green);
-    }
-
-    .product-code {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .product-title {
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.35;
-      margin-bottom: 12px;
-    }
-
-    .rating-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .stars {
-      color: #FF9900;
-      font-weight: 700;
-    }
-
-    .price-box {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .discount-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .discount-rate {
-      font-size: 28px;
-      font-weight: 900;
-      color: #E60012;
-    }
-
-    .final-price {
-      font-size: 30px;
-      font-weight: 900;
-      color: var(--text-main);
-    }
-
-    .price-unit {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .origin-price {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .delivery-info {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border-color);
-      font-size: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .info-row {
-      display: flex;
-      gap: 16px;
-    }
-
-    .info-label {
-      width: 80px;
-      color: var(--text-sub);
-      flex-shrink: 0;
-    }
-
-    .rocket-tag {
-      color: var(--gmarket-blue);
-      font-weight: 700;
-    }
-
-    /* 옵션 선택 */
-    .option-area {
-      padding: 18px 0;
-    }
-
-    .option-select {
+      max-width: 1160px;
       width: 100%;
-      height: 44px;
-      padding: 0 14px;
-      border: 1px solid #CCCCCC;
-      border-radius: 4px;
-      font-size: 14px;
-      background-color: #FFFFFF;
-      cursor: pointer;
+      margin: 0 auto;
+      padding: 110px 24px 60px 24px;
     }
 
-    .selected-box {
-      margin-top: 12px;
-      padding: 14px;
-      background-color: var(--bg-gray);
-      border-radius: 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
+    @media (max-width: 820px) {
+      main { padding-top: 135px; }
     }
 
-    .selected-price {
-      font-weight: 800;
-      color: var(--gmarket-green);
-    }
-
-    /* 버튼 영역 */
-    .action-buttons {
-      display: grid;
-      grid-template-columns: 56px 1fr 1fr;
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    .btn-wish {
-      height: 52px;
-      border: 1px solid #CCCCCC;
-      background-color: #FFFFFF;
-      border-radius: 4px;
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    .btn-wish.active {
-      color: #E60012;
-      border-color: #E60012;
-    }
-
-    .btn-cart {
-      height: 52px;
-      border: 1px solid var(--gmarket-green);
-      background-color: #FFFFFF;
-      color: var(--gmarket-green);
-      font-size: 16px;
-      font-weight: 700;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .btn-buy {
-      height: 52px;
-      border: none;
-      background-color: var(--gmarket-green);
-      color: #FFFFFF;
-      font-size: 16px;
-      font-weight: 700;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .btn-buy:hover {
-      background-color: var(--gmarket-dark-green);
-    }
-
-    /* 하단 상세 탭 */
-    .detail-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      margin-top: 40px;
-      border: 1px solid var(--border-color);
-      background-color: #FAFAFA;
-    }
-
-    .tab-btn {
-      padding: 16px 8px;
-      text-align: center;
-      font-size: 15px;
-      font-weight: 700;
-      border: none;
-      border-right: 1px solid var(--border-color);
-      background: transparent;
-      cursor: pointer;
-      color: var(--text-sub);
-    }
-
-    .tab-btn:last-child {
-      border-right: none;
-    }
-
-    .tab-btn.active {
-      background-color: #FFFFFF;
-      color: var(--gmarket-green);
-      border-bottom: 3px solid var(--gmarket-green);
-    }
-
-    .tab-content {
+    .page-view {
       display: none;
-      padding: 40px 20px;
-      border: 1px solid var(--border-color);
-      border-top: none;
-      margin-bottom: 60px;
+      animation: pageSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .tab-content.active {
+    .page-view.active {
       display: block;
     }
 
-    /* 상세페이지 내부 디자인 */
-    .detail-banner {
-      background-color: #F2FBF2;
-      border: 1px solid #C8EBC8;
-      border-radius: 8px;
-      padding: 32px;
-      text-align: center;
-      margin-bottom: 32px;
+    @keyframes pageSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .detail-banner h2 {
-      font-size: 22px;
-      color: var(--gmarket-dark-green);
+    /* 공통 타이포그래피 */
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--sk-red), var(--sk-orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 10px;
     }
 
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 16px;
-      font-size: 14px;
+    .section-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
     }
 
-    .spec-table th, .spec-table td {
-      border: 1px solid var(--border-color);
-      padding: 12px 16px;
-      text-align: left;
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 16px;
+      max-width: 680px;
+      margin-bottom: 40px;
     }
 
-    .spec-table th {
-      background-color: #F9F9F9;
-      width: 180px;
-      color: var(--text-sub);
-    }
-
-    .review-card {
-      border-bottom: 1px solid var(--border-color);
-      padding: 20px 0;
-    }
-
-    .review-card:last-child {
-      border-bottom: none;
-    }
-
-    .review-header {
-      display: flex;
-      justify-content: space-between;
+    /* 히어로 (홈 페이지) */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(234, 0, 44, 0.12);
+      border: 1px solid rgba(234, 0, 44, 0.35);
+      color: #FF8A9E;
+      padding: 6px 14px;
+      border-radius: 999px;
       font-size: 13px;
-      color: var(--text-sub);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #FF3B5C 0%, var(--sk-orange) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 18px);
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sk-red), var(--sk-orange));
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(234, 0, 44, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* KPI 카드 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sk-red), var(--sk-orange));
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(234, 0, 44, 0.45);
+    }
+
+    .kpi-number {
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FF8A9E;
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 자격증 & 전공 역량 카드 */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: all 0.3s;
+    }
+
+    .cert-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 122, 0, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .cert-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(234, 0, 44, 0.14);
+      color: var(--sk-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .cert-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .cert-meta {
+      font-size: 13px;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .cert-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* 트러블슈팅 카드 */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(234, 0, 44, 0.45);
+    }
+
+    .project-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sk-orange);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .project-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .star-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .star-grid { grid-template-columns: 1fr; }
+    }
+
+    .star-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .star-box strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .star-box span {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* 타임라인 */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid rgba(234, 0, 44, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -36px;
+      top: 28px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--sk-orange);
+      border: 3px solid var(--bg-dark);
+      box-shadow: 0 0 10px var(--sk-orange);
+    }
+
+    .timeline-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sk-orange);
+      margin-bottom: 4px;
+    }
+
+    .timeline-role {
+      font-size: 18px;
+      font-weight: 800;
       margin-bottom: 8px;
     }
 
-    /* 토스트 메시지 */
-    .toast {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: rgba(34, 34, 34, 0.92);
-      color: #FFFFFF;
-      padding: 12px 24px;
-      border-radius: 24px;
+    .timeline-desc {
       font-size: 14px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      z-index: 999;
+      color: var(--text-secondary);
     }
 
-    .toast.show {
-      opacity: 1;
+    /* 연락처 박스 */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(234, 0, 44, 0.14), rgba(255, 122, 0, 0.08));
+      border: 1px solid rgba(234, 0, 44, 0.35);
+      border-radius: 20px;
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .contact-info-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 28px 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .contact-pill {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 하단 페이지 이동 네비게이션 바 */
+    .page-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-page-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-page-nav:hover {
+      border-color: var(--sk-orange);
+      background: var(--bg-card-hover);
     }
 
     footer {
-      background-color: #FAFAFA;
-      border-top: 1px solid var(--border-color);
-      padding: 30px 0;
-      font-size: 12px;
-      color: var(--text-muted);
       text-align: center;
+      padding: 28px 24px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 13px;
     }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 21, 36, 0.95);
+      border: 1px solid var(--sk-orange);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 999;
+    }
+
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
+  <div class="wafer-bg"></div>
+  <div class="wafer-glow"></div>
 
-  <!-- 최상단 유틸 -->
-  <div class="top-util">
-    <div class="container">
-      <a href="#none" onclick="showToast('채용 담당자님 환영합니다!')">로그인</a>
-      <a href="#none" onclick="copyEmail()">이메일 복사</a>
-      <a href="#tab-section" onclick="switchTab('qna')">고객센터(Q&A)</a>
-    </div>
-  </div>
-
-  <!-- 메인 헤더 -->
-  <header class="main-header">
-    <div class="container header-inner">
-      <a href="#" class="logo">
-        <span class="g">G</span><span class="market">market</span>
-        <span class="sub-badge">인재관</span>
-      </a>
-
-      <form class="search-box" onsubmit="handleSearch(event)">
-        <input type="text" id="searchInput" placeholder="궁금한 역량이나 키워드를 검색해보세요 (예: 성실함, 기획)" />
-        <button type="submit">검색</button>
-      </form>
-
-      <div class="header-icons">
-        <a href="#none" onclick="copyEmail()">
-          <span>📧</span>
-          <span>연락하기</span>
-        </a>
-        <a href="#tab-section" onclick="switchTab('review')">
-          <span>⭐</span>
-          <span>동료리뷰</span>
-        </a>
+  <!-- 상단 메뉴 (클릭 시 해당 페이지로 전환) -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('home')">
+        <span class="sk-dot"></span>
+        <span>PARK JINYONG <span style="color:var(--text-muted); font-weight:500;">| Fab Equipment Eng.</span></span>
       </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">홈</button>
+        <button class="nav-btn" data-page="competency" onclick="navigateTo('competency')">전공·자격역량</button>
+        <button class="nav-btn" data-page="troubleshooting" onclick="navigateTo('troubleshooting')">트러블슈팅·프로젝트</button>
+        <button class="nav-btn" data-page="experience" onclick="navigateTo('experience')">현장실행력·이력</button>
+        <button class="nav-btn" data-page="contact" onclick="navigateTo('contact')">연락처</button>
+      </nav>
+      <button class="nav-cta" onclick="copyEmail()">이메일 복사</button>
     </div>
   </header>
 
-  <!-- GNB -->
-  <nav class="gnb">
-    <div class="container gnb-inner">
-      <div class="gnb-cat">☰ 전체 역량 카테고리</div>
-      <a href="#tab-section" class="gnb-link highlight" onclick="switchTab('detail')">베스트 소개</a>
-      <a href="#tab-section" class="gnb-link" onclick="switchTab('spec')">핵심 스펙</a>
-      <a href="#tab-section" class="gnb-link" onclick="switchTab('review')">추천사(99+)</a>
-      <a href="#tab-section" class="gnb-link" onclick="switchTab('qna')">인터뷰 Q&A</a>
+  <main>
+    <!-- [페이지 1] 홈 -->
+    <div id="page-home" class="page-view active">
+      <div class="hero-badge">● SK하이닉스 1지망 지원 · 제조 / Maintenance (Fab Equipment Engineering)</div>
+      <h1 class="hero-title">
+        원인을 끝까지 추적하는<br />
+        <span class="gradient-text">반도체 설비 보전 엔지니어</span><br />
+        박진용입니다.
+      </h1>
+      <p class="hero-sub">
+        5년간의 기계 분해·조립 리버스 엔지니어링 감각과 인하공업전문대학 반도체기계공학 전공 지식(평점 4.46),
+        그리고 군 복무 중 취득한 4종의 안전·전기·설비 국가기술자격으로 무결점 Fab 가동에 기여하겠습니다.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="navigateTo('competency')">전공·자격역량 페이지로 이동 →</button>
+        <button class="btn-outline" onclick="navigateTo('troubleshooting')">트러블슈팅 사례 보기</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card" onclick="navigateTo('competency')">
+          <div class="kpi-number">4.46</div>
+          <div class="kpi-label">전공 평균 학점 (/ 4.50)</div>
+          <div class="kpi-sub">클릭하여 상세 성적·전공 보기 →</div>
+        </div>
+        <div class="kpi-card" onclick="navigateTo('competency')">
+          <div class="kpi-number">4종</div>
+          <div class="kpi-label">국가기술자격증 취득</div>
+          <div class="kpi-sub">위험물·산업안전·설비보전·전기 →</div>
+        </div>
+        <div class="kpi-card" onclick="navigateTo('troubleshooting')">
+          <div class="kpi-number">3회→0회</div>
+          <div class="kpi-label">정비 파손율 완전 제거</div>
+          <div class="kpi-sub">클릭하여 문제해결 사례 보기 →</div>
+        </div>
+        <div class="kpi-card" onclick="navigateTo('experience')">
+          <div class="kpi-number">3년 개근</div>
+          <div class="kpi-label">지각·결석 0회 성실성</div>
+          <div class="kpi-sub">클릭하여 현장 이력 보기 →</div>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <span style="color: var(--text-muted); font-size: 13px;">Page 1 / 5 · 홈</span>
+        <button class="btn-page-nav" onclick="navigateTo('competency')">다음: 전공·자격역량 →</button>
+      </div>
     </div>
-  </nav>
 
-  <!-- 메인 본문 -->
-  <main class="container">
-    <div class="breadcrumb">
-      홈 &gt; 인재스토어 &gt; 기획·개발·크리에이티브 &gt; <strong>준비된 인재 홍길동</strong>
+    <!-- [페이지 2] 전공·자격역량 -->
+    <div id="page-competency" class="page-view">
+      <span class="section-tag">PAGE 02 · CORE COMPETENCY</span>
+      <h2 class="section-title">안전과 설비 원리를 겸비한 준비된 역량</h2>
+      <p class="section-desc">
+        "작업의 핵심은 안전"이라는 신념 아래 군 복무 중 안전·설비·전기 분야 4대 국가기술자격을 취득했으며,
+        역학 및 반도체 공정 실습 교과목에서 최고 수준의 성취를 거두었습니다.
+      </p>
+
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-icon">🛡️</div>
+          <div>
+            <div class="cert-title">위험물산업기사 & 산업안전산업기사</div>
+            <div class="cert-meta">한국산업인력공단 (2026.06 ~ 2026.09 취득)</div>
+            <div class="cert-desc">반도체 Fab 내 특수가스·화학물질 취급 안전 및 작업자 보호를 위한 체계적 위험성 평가 역량 보유</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">⚙️</div>
+          <div>
+            <div class="cert-title">반도체설비보전기능사 & 전기기능사</div>
+            <div class="cert-meta">한국산업인력공단 (2026.06 취득)</div>
+            <div class="cert-desc">진공·공압 제어, 동력전달 요소 정비, 전기 회로 진단 및 설비 예방보전(PM) 실무 지식 확보</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🎓</div>
+          <div>
+            <div class="cert-title">인하공업전문대학 반도체기계공학 전공</div>
+            <div class="cert-meta">평점 4.46 / 4.50 · 성적우수장학금 연속 수혜</div>
+            <div class="cert-desc">공업·재료·열유체역학(A+), 반도체공정(A+), 유공압실습(A+), 도면해독CAD실습(A+), 기계보전·정비실습(A+)</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🔬</div>
+          <div>
+            <div class="cert-title">최신 반도체 패키징·장비 트렌드 학습</div>
+            <div class="cert-meta">SEDEX 2026 참관 및 전문 서적 탐독</div>
+            <div class="cert-desc">적층 메모리, HBF, 초미세공정 설비의 작동 원리와 기술적 한계를 이해하고 실무에 연결</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="btn-page-nav" onclick="navigateTo('home')">← 이전: 홈</button>
+        <span style="color: var(--text-muted); font-size: 13px;">Page 2 / 5</span>
+        <button class="btn-page-nav" onclick="navigateTo('troubleshooting')">다음: 트러블슈팅·프로젝트 →</button>
+      </div>
     </div>
 
-    <!-- 상품(자기소개) 상단 요약 -->
-    <section class="product-top">
-      <!-- 좌측 이미지 영역 -->
-      <div class="product-gallery">
-        <div class="main-photo" id="mainPhoto">
-          <span class="smile-badge">스마일영입 대상</span>
-          <div class="avatar-circle" id="avatarEmoji">👨‍💻</div>
-          <div class="photo-caption" id="photoTitle">문제 해결을 즐기는 실행가</div>
-          <div class="photo-sub" id="photoDesc">100% 정품 열정 · 즉각 투입 가능</div>
+    <!-- [페이지 3] 트러블슈팅·프로젝트 -->
+    <div id="page-troubleshooting" class="page-view">
+      <span class="section-tag">PAGE 03 · TROUBLESHOOTING & INNOVATION</span>
+      <h2 class="section-title">현장의 문제를 구조적으로 해결한 경험</h2>
+      <p class="section-desc">
+        기계적 원리 추론과 데이터 기반 접근으로 현장의 돌발 변수와 기술적 한계를 돌파한 대표 사례입니다.
+      </p>
+
+      <div class="project-list">
+        <div class="project-card">
+          <span class="project-tag">AWARD · 한국산학기술학회 캡스톤디자인 경진대회 아이디어상 (2024.12)</span>
+          <h3 class="project-title">멀티 계측기 'DUAL FUNCTION TESTER' 광학 수신부 설계 개선</h3>
+          <div class="star-grid">
+            <div class="star-box">
+              <strong>문제 상황 (Problem)</strong>
+              <span>레이저 반사 수신 과정에서 사용자 측정 각도에 따라 빛이 분산되어 데이터 손실 및 측정 오차 발생</span>
+            </div>
+            <div class="star-box">
+              <strong>해결 행동 (Action)</strong>
+              <span>사방으로 반사되는 빛을 굴절시켜 센서 수신부 한 곳으로 모으는 기구 구조를 고안, 3D 도면 수정 및 출력 적용</span>
+            </div>
+            <div class="star-box">
+              <strong>핵심 성과 (Result)</strong>
+              <span>기존 대비 센서 수신율 대폭 향상 및 측정 안정성 확보로 학회 경진대회 아이디어상 수상</span>
+            </div>
+          </div>
         </div>
-        <div class="thumb-list">
-          <div class="thumb-item active" onclick="changePhoto(this, '👨‍💻', '문제 해결을 즐기는 실행가', '100% 정품 열정 · 즉각 투입 가능')">기본 프로필</div>
-          <div class="thumb-item" onclick="changePhoto(this, '🚀', '빠른 학습과 성장 속도', '새로운 툴과 환경에 즉시 적응')">성장력</div>
-          <div class="thumb-item" onclick="changePhoto(this, '🤝', '원활한 커뮤니케이션', '팀의 목표를 함께 달성하는 동료')">협업능력</div>
+
+        <div class="project-card">
+          <span class="project-tag">FIELD DIAGNOSTICS · 군 복무 차륜형장갑차 예방정비 및 긴급 조치</span>
+          <h3 class="project-title">기동 중 악셀 불능 및 흰연기 발생 원인 즉각 진단·복구</h3>
+          <div class="star-grid">
+            <div class="star-box">
+              <strong>문제 상황 (Problem)</strong>
+              <span>도로 주행 중 악셀 가속 불능과 함께 엔진실 흡기그릴에서 흰연기 분출 발생</span>
+            </div>
+            <div class="star-box">
+              <strong>해결 행동 (Action)</strong>
+              <span>압축 공기 해제 소음을 단서로 클램프 이탈을 추론, 갓길 정차 후 엔진 점검실을 개방해 이탈된 흡기 호스 체결</span>
+            </div>
+            <div class="star-box">
+              <strong>핵심 성과 (Result)</strong>
+              <span>2차 사고 없이 즉각 기동 복구 및 점검실 볼트 파손 방지를 위한 세분화 인수인계 도입(파손 3회→0회)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-tag">AI & DATA · 로컬 LLM 기반 비정형 데이터 자동화</span>
+          <h3 class="project-title">'가성비 노트북 파인더' 개발 및 PC 하드웨어 최적화</h3>
+          <div class="star-grid">
+            <div class="star-box">
+              <strong>문제 상황 (Problem)</strong>
+              <span>오픈마켓별 상이한 할인가와 이미지 속 스펙 텍스트로 인해 적정 사양 탐색에 건당 2시간 소요</span>
+            </div>
+            <div class="star-box">
+              <strong>해결 행동 (Action)</strong>
+              <span>실제 브라우저 환경 수집으로 차단을 우회하고, 이미지 내 텍스트 추출 후 로컬 LLM 파라미터별 비교 로직 구현</span>
+            </div>
+            <div class="star-box">
+              <strong>핵심 성과 (Result)</strong>
+              <span>제품 탐색 시간 2시간 → 4분으로 단축, DDR4 서버용 메모리 활용으로 로컬 LLM 구축 비용 1/3 절감</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 우측 핵심 정보 및 옵션 -->
-      <div class="product-info">
-        <div class="brand-row">
-          <span class="brand-name">홍길동 공식 스토어 &gt;</span>
-          <span class="product-code">인재번호: 2026-001</span>
-        </div>
-
-        <h1 class="product-title">
-          [즉시출근가능] 어떤 프로젝트든 끝까지 책임지는 올라운더 인재 박진용 (신입/경력)
-        </h1>
-
-        <div class="rating-row">
-          <span class="stars">★★★★★ 4.9</span>
-          <span>(동료 평가 24건)</span>
-          <span>|</span>
-          <span>누적 프로젝트 12회 달성</span>
-        </div>
-
-        <div class="price-box">
-          <div class="discount-row">
-            <span class="discount-rate">100%</span>
-            <span class="final-price">열정 가득 <span class="price-unit">/ 협의 가능</span></span>
-          </div>
-          <div class="origin-price">커피챗 및 가벼운 티타임 문의는 언제든 무료입니다.</div>
-        </div>
-
-        <div class="delivery-info">
-          <div class="info-row">
-            <span class="info-label">합류 안내</span>
-            <span><strong class="rocket-tag">스마일출근</strong> 오늘 연락 시 내일 바로 미팅 가능</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">활동 지역</span>
-            <span>서울 / 수도권 / 원격 근무(재택) 모두 가능</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">이메일</span>
-            <span><strong>hello@example.com</strong></span>
-          </div>
-        </div>
-
-        <!-- 협업 옵션 선택 -->
-        <div class="option-area">
-          <select class="option-select" id="collabOption" onchange="updateOption()">
-            <option value="커피챗 / 가벼운 인사 나누기 (무료)">[필수] 협업 및 미팅 방식을 선택하세요</option>
-            <option value="커피챗 / 가벼운 인사 나누기 (무료)">01. 커피챗 / 가벼운 인사 나누기 (무료)</option>
-            <option value="정규직 / 포지션 제안하기 (협의)">02. 정규직 / 포지션 제안하기 (협의)</option>
-            <option value="단기 프로젝트 / 외주 협업 (견적문의)">03. 단기 프로젝트 / 외주 협업 (견적문의)</option>
-          </select>
-
-          <div class="selected-box">
-            <span id="selectedText">선택됨: 커피챗 / 가벼운 인사 나누기</span>
-            <span class="selected-price">즉시 응답</span>
-          </div>
-        </div>
-
-        <!-- 액션 버튼 -->
-        <div class="action-buttons">
-          <button class="btn-wish" id="wishBtn" onclick="toggleWish()" title="찜하기">♡</button>
-          <button class="btn-cart" onclick="copyEmail()">이메일 복사</button>
-          <button class="btn-buy" onclick="hireNow()">바로 영입(문의)하기</button>
-        </div>
+      <div class="page-footer-nav">
+        <button class="btn-page-nav" onclick="navigateTo('competency')">← 이전: 전공·자격역량</button>
+        <span style="color: var(--text-muted); font-size: 13px;">Page 3 / 5</span>
+        <button class="btn-page-nav" onclick="navigateTo('experience')">다음: 현장실행력·이력 →</button>
       </div>
-    </section>
+    </div>
 
-    <!-- 하단 상세 탭 -->
-    <div id="tab-section">
-      <div class="detail-tabs">
-        <button class="tab-btn active" data-tab="detail" onclick="switchTab('detail')">상세정보(자기소개)</button>
-        <button class="tab-btn" data-tab="spec" onclick="switchTab('spec')">핵심 역량/스펙</button>
-        <button class="tab-btn" data-tab="review" onclick="switchTab('review')">동료 리뷰 (3)</button>
-        <button class="tab-btn" data-tab="qna" onclick="switchTab('qna')">자주 묻는 질문</button>
-      </div>
+    <!-- [페이지 4] 현장실행력·이력 -->
+    <div id="page-experience" class="page-view">
+      <span class="section-tag">PAGE 04 · EXECUTION & EXPERIENCE</span>
+      <h2 class="section-title">현장에서 증명한 성실성과 체력</h2>
+      <p class="section-desc">
+        고등학교 3년 개근(지각·결석 0회)부터 제조 라인과 물류 현장까지, 맡은 공정을 끝까지 완수하는 실행력을 갖추었습니다.
+      </p>
 
-      <!-- 1. 상세정보 탭 -->
-      <div class="tab-content active" id="tab-detail">
-        <div class="detail-banner">
-          <h2>"안녕하세요! 함께 일하고 싶은 동료 홍길동입니다."</h2>
-          <p>복잡한 문제를 단순하게 정리하고, 아이디어를 실제 결과물로 만들어내는 과정을 좋아합니다.</p>
-        </div>
-        <h3 style="margin-bottom: 12px;">📌 이런 분들과 함께 일하고 싶습니다</h3>
-        <ul style="padding-left: 20px; color: var(--text-sub); line-height: 1.9;">
-          <li>명확한 목표를 가지고 빠르게 실행하며 성장하는 팀</li>
-          <li>서로의 의견을 존중하고 건설적인 피드백을 주고받는 문화</li>
-          <li>새로운 시도와 배움을 두려워하지 않는 프로젝트</li>
-        </ul>
-      </div>
-
-      <!-- 2. 핵심 역량/스펙 탭 -->
-      <div class="tab-content" id="tab-spec">
-        <h3 style="margin-bottom: 12px;">📋 기본 프로필 및 보유 역량</h3>
-        <table class="spec-table">
-          <tr>
-            <th>이름</th>
-            <td>홍길동 (본인 이름으로 수정하세요)</td>
-          </tr>
-          <tr>
-            <th>핵심 강점</th>
-            <td>기획력, 문제 해결 능력, 꼼꼼한 일정 관리, 원활한 소통</td>
-          </tr>
-          <tr>
-            <th>활용 가능 툴</th>
-            <td>Notion, Slack, Figma, Excel, HTML/CSS 기초</td>
-          </tr>
-          <tr>
-            <th>주요 경험</th>
-            <td>• 개인 웹페이지 및 포트폴리오 사이트 직접 구축<br>• 팀 프로젝트 리딩 및 일정 조율 경험</td>
-          </tr>
-        </table>
-      </div>
-
-      <!-- 3. 동료 리뷰 탭 -->
-      <div class="tab-content" id="tab-review">
-        <div class="review-card">
-          <div class="review-header">
-            <span><strong>★★★★★</strong> 김*수 (이전 프로젝트 팀장)</span>
-            <span>2026.02.15</span>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2026.11 · 현대 모트라스</div>
+          <div class="timeline-role">자동차 샤시 조립 라인 (기어박스·허브 베어링 조립)</div>
+          <div class="timeline-desc">
+            토크임팩드릴을 활용한 정밀 토크 체결 및 센서 조립 공정 수행. 인수인계 1시간 만에 작업 순서를 최적화하고 후공정 작업자를 배려한 정확한 체결로 현장 숙련 사원들에게 역량을 인정받았습니다.
           </div>
-          <p>맡은 일은 기한 내에 반드시 완성해 내는 책임감이 가장 큰 장점입니다. 덕분에 프로젝트가 순조롭게 마무리되었습니다.</p>
         </div>
-        <div class="review-card">
-          <div class="review-header">
-            <span><strong>★★★★★</strong> 이*영 (협업 디자이너)</span>
-            <span>2026.01.20</span>
+        <div class="timeline-item">
+          <div class="timeline-date">2025.04 ~ 2026.10 · 대한민국 육군</div>
+          <div class="timeline-role">현역병 만기 전역 · 예방정비 프로세스 개선 및 국가기술자격 4종 취득</div>
+          <div class="timeline-desc">
+            차륜형장갑차 예방정비 과정에서 에어건 청소·분할핀 노후화·외부 낙하요소 동시 점검 프로세스를 제안해 20분 작업을 5분으로 단축하고 안전사고를 예방했습니다.
           </div>
-          <p>커뮤니케이션이 정말 깔끔하고 상대방의 의도를 빠르게 파악합니다. 다시 함께 일하고 싶은 동료입니다.</p>
         </div>
-        <div class="review-card">
-          <div class="review-header">
-            <span><strong>★★★★★</strong> 박*민 (스터디 동료)</span>
-            <span>2025.12.10</span>
+        <div class="timeline-item">
+          <div class="timeline-date">2024.07 ~ 2024.08 · 쿠팡풀필먼트서비스</div>
+          <div class="timeline-role">OB(출고) 공정 집품</div>
+          <div class="timeline-desc">
+            폭염 속 야간조(18:00~04:00) 근무 환경에서도 단 한 번의 온열질환이나 오집품 없이 목표 할당량을 100% 완수하며 강인한 체력과 집중력을 입증했습니다.
           </div>
-          <p>새로운 지식을 배우는 속도가 빠르고, 배운 내용을 팀원들에게 아낌없이 공유해 주어 큰 도움이 되었습니다.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2021.03 ~ 2024.02 · 서령고등학교</div>
+          <div class="timeline-role">자연계열 졸업 · 3년 전 학년 개근 및 PC 하드웨어 유지보수</div>
+          <div class="timeline-desc">
+            교내 노트북·데스크탑 30여 대 분해·조립 및 전자칠판 트러블슈팅을 자발적으로 수행했으며, 매일 아침 학급 시간표와 일정을 정리해 공유하는 이타적 태도를 실천했습니다.
+          </div>
         </div>
       </div>
 
-      <!-- 4. Q&A 탭 -->
-      <div class="tab-content" id="tab-qna">
-        <div class="review-card">
-          <p><strong>Q. 어떤 직무나 협업에 관심이 있으신가요?</strong></p>
-          <p style="color: var(--text-sub); margin-top: 6px;">A. 서비스 기획, 운영, 콘텐츠 제작 및 웹 관련 프로젝트 등 가치를 만들어내는 다양한 분야에 열려 있습니다.</p>
+      <div class="page-footer-nav">
+        <button class="btn-page-nav" onclick="navigateTo('troubleshooting')">← 이전: 트러블슈팅·프로젝트</button>
+        <span style="color: var(--text-muted); font-size: 13px;">Page 4 / 5</span>
+        <button class="btn-page-nav" onclick="navigateTo('contact')">다음: 연락처 →</button>
+      </div>
+    </div>
+
+    <!-- [페이지 5] 연락처 -->
+    <div id="page-contact" class="page-view">
+      <div class="contact-box">
+        <span class="section-tag">PAGE 05 · CONTACT ME</span>
+        <h2 class="section-title" style="margin-bottom: 12px;">SK하이닉스 Fab의 안정적인 가동을 함께 만들겠습니다</h2>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+          제조 / Maintenance (Fab Equipment Engineering) 직무에 대한 열정과 준비된 역량으로 언제든 면접 및 직무 인터뷰에 성실히 임하겠습니다.
+        </p>
+
+        <div class="contact-info-row">
+          <div class="contact-pill">👤 박진용 (2005.12.16 / 육군 병장 만기전역)</div>
+          <div class="contact-pill">📞 010-9086-8009</div>
+          <div class="contact-pill">✉️ macbookpropjy@naver.com</div>
+          <div class="contact-pill">📍 충남 서산시 / 희망근무지: 경기·인천·용인</div>
         </div>
-        <div class="review-card">
-          <p><strong>Q. 연락은 어디로 드리면 가장 빠른가요?</strong></p>
-          <p style="color: var(--text-sub); margin-top: 6px;">A. 상단의 '이메일 복사' 버튼을 눌러 메일을 보내주시면 24시간 이내에 회신드립니다.</p>
-        </div>
+
+        <button class="btn-primary" onclick="copyEmail()">이메일 주소 복사하기</button>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="btn-page-nav" onclick="navigateTo('experience')">← 이전: 현장실행력·이력</button>
+        <span style="color: var(--text-muted); font-size: 13px;">Page 5 / 5</span>
+        <button class="btn-page-nav" onclick="navigateTo('home')">처음으로 돌아가기 ↺</button>
       </div>
     </div>
   </main>
 
   <footer>
-    <div class="container">
-      <p>본 페이지는 G마켓 UI 스타일을 오마주하여 제작한 개인 소개 웹페이지입니다.</p>
-      <p style="margin-top: 6px;">© 2026 박진용. All rights reserved.</p>
-    </div>
+    <p>© 2026 Park Jinyong. Designed for SK hynix Fab Equipment Engineering Application.</p>
   </footer>
 
-  <!-- 알림 토스트 -->
-  <div class="toast" id="toast">메시지</div>
+  <div class="toast" id="toast">이메일 주소가 복사되었습니다!</div>
 
   <script>
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2500);
-    }
+    // 페이지 전환 및 브라우저 히스토리(뒤로가기/앞으로가기) 연동
+    function navigateTo(pageId, pushState = true) {
+      // 모든 페이지 숨기기
+      document.querySelectorAll('.page-view').forEach(page => {
+        page.classList.remove('active');
+      });
 
-    function changePhoto(el, emoji, title, desc) {
-      document.querySelectorAll('.thumb-item').forEach(item => item.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('avatarEmoji').textContent = emoji;
-      document.getElementById('photoTitle').textContent = title;
-      document.getElementById('photoDesc').textContent = desc;
-    }
+      // 선택한 페이지 보이기
+      const targetPage = document.getElementById('page-' + pageId);
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
 
-    function updateOption() {
-      const select = document.getElementById('collabOption');
-      document.getElementById('selectedText').textContent = '선택됨: ' + select.value;
-    }
+      // 상단 메뉴 활성화 표시 변경
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
 
-    function toggleWish() {
-      const btn = document.getElementById('wishBtn');
-      btn.classList.toggle('active');
-      if (btn.classList.contains('active')) {
-        btn.textContent = '♥';
-        showToast('관심 인재로 찜했습니다!');
-      } else {
-        btn.textContent = '♡';
-        showToast('찜 목록에서 해제되었습니다.');
+      // 화면 맨 위로 부드럽게 이동
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // 주소창 해시(#) 업데이트로 브라우저 뒤로가기 버튼 지원
+      if (pushState) {
+        history.pushState({ page: pageId }, '', '#' + pageId);
       }
     }
+
+    // 브라우저 뒤로가기/앞으로가기 버튼 클릭 시 페이지 전환 처리
+    window.addEventListener('popstate', (event) => {
+      const pageId = (event.state && event.state.page) || location.hash.replace('#', '') || 'home';
+      navigateTo(pageId, false);
+    });
+
+    // 첫 접속 시 URL 해시가 있으면 해당 페이지로 바로 이동
+    window.addEventListener('DOMContentLoaded', () => {
+      const initialPage = location.hash.replace('#', '');
+      if (initialPage && document.getElementById('page-' + initialPage)) {
+        navigateTo(initialPage, false);
+      }
+    });
 
     function copyEmail() {
-      const email = 'hello@example.com'; // 본인 이메일로 수정하세요
+      const email = 'macbookpropjy@naver.com';
       navigator.clipboard.writeText(email).then(() => {
-        showToast('이메일 주소(' + email + ')가 복사되었습니다!');
+        const toast = document.getElementById('toast');
+        toast.textContent = '이메일 주소(' + email + ')가 복사되었습니다!';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
       });
-    }
-
-    function hireNow() {
-      const selected = document.getElementById('collabOption').value;
-      showToast('[' + selected + '] 문의가 준비되었습니다. 이메일을 복사해 연락해 주세요!');
-      copyEmail();
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll('.tab-content').forEach(content => {
-        content.classList.toggle('active', content.id === 'tab-' + tabName);
-      });
-    }
-
-    function handleSearch(e) {
-      e.preventDefault();
-      const keyword = document.getElementById('searchInput').value.trim();
-      if (!keyword) {
-        showToast('검색어를 입력해 주세요!');
-        return;
-      }
-      showToast("'" + keyword + "' 역량을 보유한 인재입니다! 아래 상세정보를 확인해 보세요.");
-      switchTab('spec');
-      document.getElementById('tab-section').scrollIntoView({ behavior: 'smooth' });
     }
   </script>
 </body>
